@@ -1,0 +1,21 @@
+name: Build Windows EXE
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install
+      - run: npm run build
+      - run: npm install --no-save electron@33 electron-builder@25
+      - run: npx electron-builder --win --config electron-builder.json --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DJ-Masallah-Windows-EXE
+          path: release/*.exe
