@@ -1,21 +1,20 @@
 name: Build Windows EXE
 on:
-  push:
-    branches: ["main", "master"]
   workflow_dispatch:
 jobs:
   build-windows:
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install
-      - run: npm run build
-      - run: npm install --no-save electron@33 electron-builder@25
-      - run: npx electron-builder --win --config electron-builder.json --publish never
-      - uses: actions/upload-artifact@v4
-        with:
-          name: DJ-Masallah-Windows-EXE
-          path: release/*.exe
+          cache: npm
+      - run: npm ci --legacy-peer-deps
+      - run: npm run dist:win
+      - name: Publish Windows EXE
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v1.0.0 release/DJ-Masallah.exe --repo $env:GITHUB_REPOSITORY --title "DJ Masallah for Windows" --notes "Portable Windows desktop app. Download DJ-Masallah.exe and run it."
