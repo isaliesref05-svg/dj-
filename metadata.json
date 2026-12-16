@@ -1,0 +1,8 @@
+{
+  "name": "DJ Masallah",
+  "description": "Peşəkar dual-deck DJ mikser, limitsiz qovluq kitabxanası və toylar üçün yumşaq 7-8 saniyəlik Automix keçid sistemi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
